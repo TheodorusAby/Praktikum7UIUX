@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Praktikum Mandiri 7 - Pemroses Nilai Mahasiswa</title>
+</head>
+<body>
+
+    <h2>Program Proses Nilai Mahasiswa</h2>
+
+    <label>Nama Mahasiswa:</label><br>
+    <input type="text" id="nama" placeholder="Masukkan nama"><br><br>
+
+    <label>Nilai (0-100):</label><br>
+    <input type="number" id="nilai" placeholder="Masukkan nilai"><br><br>
+
+    <button id="proses">Proses Nilai</button>
+
+    <h3>Hasil:</h3>
+    <p id="hasil"></p>
+
+    <script>
+        // Function untuk menentukan kelulusan
+        function cekKelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        // Event ketika tombol diklik
+        document.getElementById("proses").addEventListener("click", function() {
+
+            let nama = document.getElementById("nama").value.trim();
+            let nilai = document.getElementById("nilai").value;
+            let hasil = document.getElementById("hasil");
+
+            // Validasi nama
+            if (nama === "") {
+                hasil.textContent = "Nama wajib diisi!";
+                return;
+            }
+
+            // Validasi nilai kosong
+            if (nilai === "") {
+                hasil.textContent = "Nilai wajib diisi!";
+                return;
+            }
+
+            nilai = Number(nilai);
+
+            // Validasi rentang nilai
+            if (!Number.isFinite(nilai) || nilai < 0 || nilai > 100) {
+                hasil.textContent = "Nilai harus 0-100!";
+                return;
+            }
+
+            // Memproses hasil
+            let status = cekKelulusan(nilai);
+
+            hasil.textContent = nama + " - " + nilai + " - " + status;
+        });
+    </script>
+
+</body>
+</html>
