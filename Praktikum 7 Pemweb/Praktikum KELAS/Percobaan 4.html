@@ -14,9 +14,11 @@
         const pesan = document.querySelector("#pesan");
         function tampilkanSapaan() {
             const nama = inputNama.value.trim();
-            "Silakan Isi nama." ;  "Halo, "  + nama + "!";
+            pesan.textContent = nama === "" ?       
+             "Silakan Isi nama." : "Halo, "  + nama + "!";
         }
         inputNama.addEventListener("input", tampilkanSapaan);
+
     </script>
     
 </body>
